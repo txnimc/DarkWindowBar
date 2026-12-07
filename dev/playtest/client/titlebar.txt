@@ -1,0 +1,5 @@
+# The mod asked Windows for a dark title bar when the window was made, and Windows reports the window as dark.
+# (The playtest window is hidden, so there is nothing to see in a screenshot: dark_bar reads the attribute back.)
+wait 40
+java mod_loaded
+java dark_bar

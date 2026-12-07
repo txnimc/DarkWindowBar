@@ -1,0 +1,4 @@
+[
+  {"from": "indow.handle()", "to": "indow.getWindow()", "when": "<26.1"},
+  {"from": "getWindow().handle()", "to": "getWindow().getWindow()", "when": "<26.1"}
+]

@@ -1,61 +1,25 @@
 package toni.darkwindowbar;
 
-import com.sun.jna.Memory;
-import com.sun.jna.Native;
-import com.sun.jna.Pointer;
-import com.sun.jna.platform.win32.Kernel32;
-import com.sun.jna.platform.win32.WinDef;
-import com.sun.jna.platform.win32.WinNT;
-import org.lwjgl.glfw.GLFWNativeWin32;
-import org.lwjgl.system.Platform;
+import toni.darkwindowbar.platform.Platform;
+import toni.darkwindowbar.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.mojang.blaze3d.platform.Window;
 
-#if FORGE
-import net.minecraftforge.fml.common.Mod;
-#endif
+/**
+ * Common entry point. Every loader's entry class (platform/<loader>) calls {@link #init} first, on the client and on
+ * a dedicated server. Keep loader-specific code out of here: ask {@link Platform#get()} for what differs.
+ */
+public final class DarkWindowBar {
+    public static final String MOD_ID = "darkwindowbar";
+    public static final String NAME = "Dark Window Bar";
+    public static final Logger LOG = LoggerFactory.getLogger(NAME);
 
-#if NEO
-import net.neoforged.fml.common.Mod;
-#endif
+    private DarkWindowBar() {
+    }
 
-#if FORGELIKE
-@Mod("darkwindowbar")
-#endif
-public class DarkWindowBar
-{
-    public static final String MODNAME = "Dark Window Bar";
-    public static final String ID = "darkwindowbar";
-    private static final Logger LOGGER = LoggerFactory.getLogger(MODNAME);
-
-    public DarkWindowBar() { }
-
-    public static void setDarkWindowBar(Window window) {
-        if (Platform.get() != Platform.WINDOWS) {
-            LOGGER.warn("Dark Window Bar only works on Windows!");
-            return;
-        }
-
-        WinNT.OSVERSIONINFO osversioninfo = new WinNT.OSVERSIONINFO();
-        Kernel32.INSTANCE.GetVersionEx(osversioninfo);
-
-        if (osversioninfo.dwMajorVersion.longValue() < 10L || osversioninfo.dwBuildNumber.longValue() < 17763L) {
-            LOGGER.warn("DarkTitleBar requires Windows 10 version 1809 or newer!");
-            return;
-        }
-
-        long glfwWindow = window.getWindow();
-        long hwndLong = GLFWNativeWin32.glfwGetWin32Window(glfwWindow);
-
-        WinDef.HWND hwnd = new WinDef.HWND(Pointer.createConstant(hwndLong));
-        Memory mem = new Memory(Native.POINTER_SIZE);
-        mem.setInt(0L, 1);
-        DwmApi.INSTANCE.DwmSetWindowAttribute(hwnd, DwmApi.DWMWA_USE_IMMERSIVE_DARK_MODE, new WinDef.LPVOID(mem), new WinDef.DWORD(4L));
-        mem.close();
-
-        int oldWidth = window.getScreenWidth();
-        window.setWindowed(oldWidth + 2, window.getScreenHeight());
-        window.setWindowed(oldWidth, window.getScreenHeight());
+    public static void init(Platform platform) {
+        Platform.set(platform);
+        PlaytestBoot.init();
+        LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }
