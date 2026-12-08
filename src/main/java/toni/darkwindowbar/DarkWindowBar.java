@@ -1,7 +1,6 @@
 package toni.darkwindowbar;
 
 import toni.darkwindowbar.platform.Platform;
-import toni.darkwindowbar.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +18,6 @@ public final class DarkWindowBar {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }
