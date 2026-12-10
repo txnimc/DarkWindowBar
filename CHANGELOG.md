@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0
+
+- Dark title bar on the NeoForge and Forge loading screen
+- Dark from the very first frame on NeoForge 26.1.2 and 26.4
+
 ## 2.0.0
 
 - Modernize on new template
