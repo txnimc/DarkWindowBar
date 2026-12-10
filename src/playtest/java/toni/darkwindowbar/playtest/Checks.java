@@ -15,5 +15,10 @@ public final class Checks implements CheckSet {
             return ol1v3.comparator.api.Checks.result(windows ? dark && DarkTitleBar.applied() : !DarkTitleBar.applied(),
                 DarkTitleBar.detail() + ", Windows reports " + (dark ? "dark" : "light"));
         });
+        // the search the early loading screen path uses (GLFW / SDL window class, this process) finds the game window
+        ol1v3.comparator.api.Checks.register("finds_window", () -> {
+            int found = DarkTitleBar.ownGameWindows();
+            return ol1v3.comparator.api.Checks.result(found >= 1, found + " game window(s) of this process found");
+        });
     }
 }

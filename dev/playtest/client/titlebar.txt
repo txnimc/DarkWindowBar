@@ -1,5 +1,7 @@
 # The mod asked Windows for a dark title bar when the window was made, and Windows reports the window as dark.
+# finds_window: the search used for the early loading screen window (NeoForge, Forge) finds the game window.
 # (The playtest window is hidden, so there is nothing to see in a screenshot: dark_bar reads the attribute back.)
 wait 40
 java mod_loaded
 java dark_bar
+java finds_window
