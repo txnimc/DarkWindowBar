@@ -16,7 +16,7 @@ public final class DarkWindowBarMixinPlugin implements IMixinConfigPlugin {
     public void onLoad(String mixinPackage) {
         //? if !fabric {
         /*DarkTitleBar.applyToOwnWindows();
-        *///?}
+*///?}
     }
 
     @Override

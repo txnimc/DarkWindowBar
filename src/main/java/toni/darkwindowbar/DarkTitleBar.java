@@ -112,12 +112,7 @@ public final class DarkTitleBar {
 
     /** The game's window handle (SDL since 26.3, GLFW before) to the Windows one. */
     private static WinDef.HWND hwnd(long window) {
-        //? if >=26.3 {
-        long hwnd = org.lwjgl.sdl.SDLProperties.SDL_GetPointerProperty(org.lwjgl.sdl.SDLVideo.SDL_GetWindowProperties(window),
-            org.lwjgl.sdl.SDLVideo.SDL_PROP_WINDOW_WIN32_HWND_POINTER, 0L);
-        //?} else {
-        /*long hwnd = org.lwjgl.glfw.GLFWNativeWin32.glfwGetWin32Window(window);
-        *///?}
+        long hwnd = org.lwjgl.glfw.GLFWNativeWin32.glfwGetWin32Window(window);
         if (hwnd == 0L) throw new IllegalStateException("the game window has no Windows handle");
         return new WinDef.HWND(Pointer.createConstant(hwnd));
     }
