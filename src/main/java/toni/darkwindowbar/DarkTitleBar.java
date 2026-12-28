@@ -120,7 +120,7 @@ public final class DarkTitleBar {
     private static boolean set(WinDef.HWND hwnd, int attribute) {
         Memory value = new Memory(4);
         value.setInt(0L, 1);
-        return DwmApi.INSTANCE.DwmSetWindowAttribute(hwnd, new WinDef.DWORD(attribute), new WinDef.LPVOID(value),
+        return DwmApi.INSTANCE.DwmSetWindowAttribute(hwnd, new WinDef.DWORD(attribute), value,
             new WinDef.DWORD(4L)).intValue() == 0;
     }
 
@@ -133,10 +133,17 @@ public final class DarkTitleBar {
         boolean caption = (style & 0x00C00000) == 0x00C00000; // WS_CAPTION
         boolean maximized = (style & 0x01000000) != 0; // WS_MAXIMIZE
         if (!caption || maximized) return;
+        //? if >=1.17 {
         WinDef.RECT rect = new WinDef.RECT();
         if (!User32.INSTANCE.GetWindowRect(hwnd, rect)) return;
         int width = rect.right - rect.left;
         int height = rect.bottom - rect.top;
+        //?} else {
+        /*Memory rect = new Memory(16);
+        if (!WindowRectApi.INSTANCE.GetWindowRect(hwnd, rect)) return;
+        int width = rect.getInt(8L) - rect.getInt(0L);
+        int height = rect.getInt(12L) - rect.getInt(4L);
+        *///?}
         if (width <= 0 || height <= 0) return;
         int flags = 0x0002 | 0x0004 | 0x0010; // SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE
         User32.INSTANCE.SetWindowPos(hwnd, null, 0, 0, width + 1, height, flags);
@@ -153,7 +160,7 @@ public final class DarkTitleBar {
         for (int attribute : new int[] {DwmApi.DWMWA_USE_IMMERSIVE_DARK_MODE, DwmApi.DWMWA_USE_IMMERSIVE_DARK_MODE_OLD}) {
             Memory value = new Memory(4);
             value.setInt(0L, 0);
-            int result = DwmApi.INSTANCE.DwmGetWindowAttribute(hwnd, new WinDef.DWORD(attribute), new WinDef.LPVOID(value),
+            int result = DwmApi.INSTANCE.DwmGetWindowAttribute(hwnd, new WinDef.DWORD(attribute), value,
                 new WinDef.DWORD(4L)).intValue();
             if (result == 0 && value.getInt(0L) != 0) return true;
         }
