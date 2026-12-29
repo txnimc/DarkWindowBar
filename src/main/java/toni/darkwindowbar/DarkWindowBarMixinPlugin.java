@@ -15,7 +15,9 @@ public final class DarkWindowBarMixinPlugin implements IMixinConfigPlugin {
     @Override
     public void onLoad(String mixinPackage) {
         //? if !fabric {
-        /*DarkTitleBar.applyToOwnWindows();
+        /*// a dedicated server has no window, and before 1.17 no JNA either: DarkTitleBar can't even be loaded there
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist != net.minecraftforge.api.distmarker.Dist.CLIENT) return;
+        DarkTitleBar.applyToOwnWindows();
 *///?}
     }
 
